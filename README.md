@@ -56,3 +56,25 @@ python main.py
 - Async and await
 - Concurrent tasks using asyncio.gather
 - Introduction to asynchronous HTTPX
+
+### Lesson 02.01 - SKIP
+
+### Lesson 02.02 - API Client with HTTPX
+
+- GET and POST requests
+- HTTP response handling
+- JSON payloads
+- Status code validation
+- Request timeouts
+- API Data Collector
+- Data aggregation using Counter
+- Local LLM integration using Ollama
+
+### Lesson 02.03 - JSON & File Handling
+
+- JSON serialization and deserialization
+- File management using pathlib
+- JSON storage utilities
+- CSV report generation
+- Data aggregation using Counter
+- Modular data processing pipeline

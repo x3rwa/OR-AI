@@ -1,31 +1,48 @@
+from pathlib import Path
 from api_client import get_users, get_posts
+from storage import save_json, load_json, save_csv
+from report import generate_report
+
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
 
 
 def main() -> None:
 
-    users = get_users()
+    print("===== OR-AI Data Storage =====")
 
+    users = get_users()
     posts = get_posts()
 
-    print("===== OR-AI API Data Collector =====")
+    save_json(DATA_DIR / "users.json", users)
+    save_json(DATA_DIR / "posts.json", posts)
 
-    print(f"\nTotal Users: {len(users)}")
-    print(f"Total Posts: {len(posts)}")
+    print("JSON files saved successfully!")
 
-    print("\n===== User Report =====")
+    saved_users = load_json(DATA_DIR / "users.json")
+    saved_posts = load_json(DATA_DIR / "posts.json")
 
-    for user in users:
+    report = generate_report(
+        saved_users,
+        saved_posts
+    )
 
-        user_posts = [
-            post for post in posts
-            if post["userId"] == user["id"]
+    save_csv(
+        DATA_DIR / "report.csv",
+        report,
+        fieldnames=[
+            "user_id",
+            "name",
+            "email",
+            "total_posts"
         ]
+    )
 
-        count = len(user_posts)
+    print(f"Total Users: {len(saved_users)}")
+    print(f"Total Posts: {len(saved_posts)}")
 
-        print(f"{user['name']}: {count} posts")
-
-    print("\n===== Completed =====")
+    print("CSV report generated successfully!")
 
 
 if __name__ == "__main__":
