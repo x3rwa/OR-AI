@@ -46,3 +46,13 @@ python main.py
 - Type hints
 - Variable scope
 - Refactoring the ticket classifier
+
+### Lesson 01.05 - Modules & Async / Await
+
+- Python modules and imports
+- Modular project structure
+- Main entry point
+- Synchronous vs asynchronous execution
+- Async and await
+- Concurrent tasks using asyncio.gather
+- Introduction to asynchronous HTTPX
